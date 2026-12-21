@@ -23,10 +23,14 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - run: npm ci
       - run: npm run build
         env:
-          VITE_BASE_PATH: ./
+          VITE_BASE_PATH: /praveen_portfolio/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
