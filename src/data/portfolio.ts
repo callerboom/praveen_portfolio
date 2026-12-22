@@ -81,7 +81,7 @@ export const REPO_OVERRIDES: Record<string, RepoOverride> = {
     description:
       'AI-assisted Web Application Firewall and virtual patching gateway built with FastAPI & React, featuring a sandboxed Prove-then-Patch pipeline and hybrid Windows WFP / Linux eBPF architecture.',
     hats: ['blue', 'red'],
-    highlights: ['Virtual Patching', 'FastAPI + React', 'WFP / eBPF', 'Sandbox Lab'],
+    highlights: ['Virtual Patching', 'FastAPI + React', 'Request Inspection', 'Web Security'],
   },
   hacknex: {
     displayName: 'HackNex 2026 Build',
