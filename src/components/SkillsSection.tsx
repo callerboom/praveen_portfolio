@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { HAT_ORDER, HAT_PROFILES } from '../data/hats';
+import { HAT_PROFILES } from '../data/hats';
 import type { HatId } from '../types/portfolio';
 
 const FEATURED_PROJECTS = [
@@ -38,7 +38,6 @@ interface SkillsSectionProps {
 
 export function SkillsSection({ activeHat }: SkillsSectionProps) {
   const activeProfile = HAT_PROFILES[activeHat];
-  const orderedHats: HatId[] = [activeHat, ...HAT_ORDER.filter((id) => id !== activeHat)];
 
   return (
     <section

@@ -47,7 +47,7 @@ export const PROFILE_INFO = {
  * Excluded GitHub repositories (case-insensitive exact match).
  * "praveen_git" is excluded as requested; all other public repos are shown.
  */
-export const EXCLUDED_REPOS = ['praveen_git'];
+export const EXCLUDED_REPOS = ['praveen_git', 'praveen_portfolio'];
 
 /**
  * Manual override map for GitHub repositories.
@@ -79,7 +79,7 @@ export const REPO_OVERRIDES: Record<string, RepoOverride> = {
   firewall: {
     displayName: 'PatchShield WAF Gateway',
     description:
-      'AI-assisted Web Application Firewall and virtual patching gateway built with FastAPI & React, featuring a sandboxed Prove-then-Patch pipeline and hybrid Windows WFP / Linux eBPF architecture.',
+      'AI-assisted Web Application Firewall and virtual patching gateway built with FastAPI and React.',
     hats: ['blue', 'red'],
     highlights: ['Virtual Patching', 'FastAPI + React', 'Request Inspection', 'Web Security'],
   },

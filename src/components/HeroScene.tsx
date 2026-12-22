@@ -1,27 +1,27 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Float } from '@react-three/drei';
 import * as THREE from 'three';
 import { HAT_PROFILES } from '../data/hats';
+import type { PerformanceTier } from '../hooks/usePerformanceTier';
 import type { HatId } from '../types/portfolio';
 
 interface SceneContentProps {
   hat: HatId;
   scrollProgress: number;
   isMobile: boolean;
+  tier: PerformanceTier;
 }
 
-/** Creates a crisp circular glow texture so Three.js points render round instead of square. */
 function useCircleSpriteTexture(): THREE.CanvasTexture {
   const texture = useMemo(() => {
-    const size = 64;
+    const size = 48;
     const canvas = document.createElement('canvas');
     canvas.width = size;
     canvas.height = size;
     const ctx = canvas.getContext('2d')!;
     const grad = ctx.createRadialGradient(size / 2, size / 2, 2, size / 2, size / 2, size / 2);
     grad.addColorStop(0, 'rgba(255,255,255,1)');
-    grad.addColorStop(0.38, 'rgba(255,255,255,0.85)');
+    grad.addColorStop(0.4, 'rgba(255,255,255,0.82)');
     grad.addColorStop(1, 'rgba(255,255,255,0)');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, size, size);
@@ -34,22 +34,19 @@ function useCircleSpriteTexture(): THREE.CanvasTexture {
   return texture;
 }
 
-/** Creates a sharp 0/1 binary glyph texture for floating binary particles around the globe. */
 function useBinaryTexture(char: '0' | '1', color: string): THREE.CanvasTexture {
   const texture = useMemo(() => {
-    const size = 64;
+    const size = 48;
     const canvas = document.createElement('canvas');
     canvas.width = size;
     canvas.height = size;
     const ctx = canvas.getContext('2d')!;
     ctx.clearRect(0, 0, size, size);
-    ctx.font = 'bold 44px "JetBrains Mono", monospace';
+    ctx.font = 'bold 34px "JetBrains Mono", monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.shadowColor = color;
-    ctx.shadowBlur = 10;
     ctx.fillStyle = color;
-    ctx.fillText(char, size / 2, size / 2 + 2);
+    ctx.fillText(char, size / 2, size / 2 + 1);
     const tex = new THREE.CanvasTexture(canvas);
     tex.needsUpdate = true;
     return tex;
@@ -59,14 +56,22 @@ function useBinaryTexture(char: '0' | '1', color: string): THREE.CanvasTexture {
   return texture;
 }
 
-function BinaryOrbit({ accent, isMobile }: { accent: string; isMobile: boolean }) {
+function BinaryOrbit({
+  accent,
+  isMobile,
+  tier,
+}: {
+  accent: string;
+  isMobile: boolean;
+  tier: PerformanceTier;
+}) {
   const refZero = useRef<THREE.Points>(null);
   const refOne = useRef<THREE.Points>(null);
   const zeroTex = useBinaryTexture('0', accent);
   const oneTex = useBinaryTexture('1', '#E8F0FF');
 
   const { zeros, ones } = useMemo(() => {
-    const countEach = isMobile ? 22 : 42;
+    const countEach = isMobile ? 14 : tier === 'balanced' ? 24 : 38;
     const makeCloud = () => {
       const arr = new Float32Array(countEach * 3);
       for (let i = 0; i < countEach; i += 1) {
@@ -80,12 +85,12 @@ function BinaryOrbit({ accent, isMobile }: { accent: string; isMobile: boolean }
       return arr;
     };
     return { zeros: makeCloud(), ones: makeCloud() };
-  }, [isMobile]);
+  }, [isMobile, tier]);
 
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05);
-    if (refZero.current) refZero.current.rotation.y += dt * 0.22;
-    if (refOne.current) refOne.current.rotation.y -= dt * 0.17;
+    if (refZero.current) refZero.current.rotation.y += dt * 0.2;
+    if (refOne.current) refOne.current.rotation.y -= dt * 0.16;
   });
 
   return (
@@ -98,7 +103,7 @@ function BinaryOrbit({ accent, isMobile }: { accent: string; isMobile: boolean }
           map={zeroTex}
           size={0.22}
           transparent
-          opacity={0.8}
+          opacity={0.78}
           depthWrite={false}
           sizeAttenuation
         />
@@ -111,7 +116,7 @@ function BinaryOrbit({ accent, isMobile }: { accent: string; isMobile: boolean }
           map={oneTex}
           size={0.21}
           transparent
-          opacity={0.68}
+          opacity={0.64}
           depthWrite={false}
           sizeAttenuation
         />
@@ -120,7 +125,7 @@ function BinaryOrbit({ accent, isMobile }: { accent: string; isMobile: boolean }
   );
 }
 
-function CyberGlobe({ hat, scrollProgress, isMobile }: SceneContentProps) {
+function CyberGlobe({ hat, scrollProgress, isMobile, tier }: SceneContentProps) {
   const globeGroupRef = useRef<THREE.Group>(null);
   const outerWrapRef = useRef<THREE.Group>(null);
   const ringARef = useRef<THREE.Mesh>(null);
@@ -129,7 +134,7 @@ function CyberGlobe({ hat, scrollProgress, isMobile }: SceneContentProps) {
   const dotTexture = useCircleSpriteTexture();
 
   const { nodePositions, linePositions } = useMemo(() => {
-    const count = isMobile ? 34 : 58;
+    const count = isMobile ? 24 : tier === 'balanced' ? 38 : 54;
     const radius = 2.18;
     const pts: THREE.Vector3[] = [];
     const goldenAngle = Math.PI * (3 - Math.sqrt(5));
@@ -150,7 +155,7 @@ function CyberGlobe({ hat, scrollProgress, isMobile }: SceneContentProps) {
     });
 
     const segments: number[] = [];
-    const maxDist = isMobile ? 1.18 : 1.08;
+    const maxDist = isMobile ? 1.38 : tier === 'balanced' ? 1.2 : 1.08;
     for (let i = 0; i < pts.length; i += 1) {
       for (let j = i + 1; j < pts.length; j += 1) {
         if (pts[i].distanceTo(pts[j]) < maxDist) {
@@ -163,10 +168,10 @@ function CyberGlobe({ hat, scrollProgress, isMobile }: SceneContentProps) {
       nodePositions: posArr,
       linePositions: new Float32Array(segments),
     };
-  }, [isMobile]);
+  }, [isMobile, tier]);
 
   const starPositions = useMemo(() => {
-    const count = isMobile ? 60 : 120;
+    const count = isMobile ? 32 : tier === 'balanced' ? 56 : 100;
     const arr = new Float32Array(count * 3);
     for (let i = 0; i < count; i += 1) {
       const spread = 11;
@@ -175,15 +180,15 @@ function CyberGlobe({ hat, scrollProgress, isMobile }: SceneContentProps) {
       arr[i * 3 + 2] = (Math.random() - 0.5) * 6 - 1.5;
     }
     return arr;
-  }, [isMobile]);
+  }, [isMobile, tier]);
 
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
     const { x, y } = state.pointer;
 
     if (outerWrapRef.current) {
-      const targetRotX = y * 0.16 + scrollProgress * 0.28;
-      const targetRotZ = -x * 0.08;
+      const targetRotX = y * 0.14 + scrollProgress * 0.25;
+      const targetRotZ = -x * 0.07;
       outerWrapRef.current.rotation.x = THREE.MathUtils.lerp(
         outerWrapRef.current.rotation.x,
         targetRotX,
@@ -196,31 +201,26 @@ function CyberGlobe({ hat, scrollProgress, isMobile }: SceneContentProps) {
       );
       outerWrapRef.current.position.y = THREE.MathUtils.lerp(
         outerWrapRef.current.position.y,
-        -scrollProgress * 0.65,
+        (isMobile ? -0.35 : 0.05) + Math.sin(state.clock.elapsedTime * 0.9) * 0.08 - scrollProgress * 0.6,
         0.08
       );
     }
 
     if (globeGroupRef.current) {
-      globeGroupRef.current.rotation.y += dt * 0.13;
+      globeGroupRef.current.rotation.y += dt * 0.12;
     }
-
     if (ringARef.current) {
-      ringARef.current.rotation.z += dt * 0.2;
-      ringARef.current.rotation.x = Math.PI * 0.36 + y * 0.12;
+      ringARef.current.rotation.z += dt * 0.18;
+      ringARef.current.rotation.x = Math.PI * 0.36 + y * 0.1;
     }
     if (ringBRef.current) {
-      ringBRef.current.rotation.z -= dt * 0.15;
-      ringBRef.current.rotation.y = Math.PI * 0.24 + x * 0.14;
+      ringBRef.current.rotation.z -= dt * 0.14;
+      ringBRef.current.rotation.y = Math.PI * 0.24 + x * 0.12;
     }
   });
 
   return (
     <>
-      <ambientLight intensity={0.55} />
-      <pointLight position={[5, 4, 6]} intensity={1.7} color={accent} />
-
-      {/* Subtle ambient dust particles */}
       <points>
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[starPositions, 3]} />
@@ -230,62 +230,57 @@ function CyberGlobe({ hat, scrollProgress, isMobile }: SceneContentProps) {
           size={0.07}
           color="#b5b5b5"
           transparent
-          opacity={0.4}
+          opacity={0.38}
           depthWrite={false}
           sizeAttenuation
         />
       </points>
 
-      <Float speed={1.35} rotationIntensity={0.08} floatIntensity={0.25}>
-        <group
-          ref={outerWrapRef}
-          position={[isMobile ? 0 : 1.72, isMobile ? -0.35 : 0.05, 0]}
-          scale={isMobile ? 0.72 : 1}
-        >
-          {/* Rotating wireframe globe + network + nodes (stays cleanly behind portrait cutout) */}
-          <group ref={globeGroupRef}>
-            <mesh>
-              <icosahedronGeometry args={[2.02, 2]} />
-              <meshBasicMaterial color={accent} wireframe transparent opacity={0.14} />
-            </mesh>
-
-            <lineSegments>
-              <bufferGeometry>
-                <bufferAttribute attach="attributes-position" args={[linePositions, 3]} />
-              </bufferGeometry>
-              <lineBasicMaterial color={accent} transparent opacity={0.34} />
-            </lineSegments>
-
-            <points>
-              <bufferGeometry>
-                <bufferAttribute attach="attributes-position" args={[nodePositions, 3]} />
-              </bufferGeometry>
-              <pointsMaterial
-                map={dotTexture}
-                size={0.15}
-                color="#f5f5f5"
-                transparent
-                opacity={0.92}
-                depthWrite={false}
-                sizeAttenuation
-              />
-            </points>
-          </group>
-
-          {/* Orbiting 0s and 1s binary cloud */}
-          <BinaryOrbit accent={accent} isMobile={isMobile} />
-
-          {/* Orbiting security rings */}
-          <mesh ref={ringARef}>
-            <torusGeometry args={[2.58, 0.015, 12, 96]} />
-            <meshBasicMaterial color={accent} transparent opacity={0.65} />
+      <group
+        ref={outerWrapRef}
+        position={[isMobile ? 0 : 1.72, isMobile ? -0.35 : 0.05, 0]}
+        scale={isMobile ? 0.72 : 1}
+      >
+        <group ref={globeGroupRef}>
+          <mesh>
+            <icosahedronGeometry args={[2.02, isMobile ? 1 : 2]} />
+            <meshBasicMaterial color={accent} wireframe transparent opacity={0.14} />
           </mesh>
-          <mesh ref={ringBRef}>
-            <torusGeometry args={[2.9, 0.009, 10, 96]} />
-            <meshBasicMaterial color="#ffffff" transparent opacity={0.22} />
-          </mesh>
+
+          <lineSegments>
+            <bufferGeometry>
+              <bufferAttribute attach="attributes-position" args={[linePositions, 3]} />
+            </bufferGeometry>
+            <lineBasicMaterial color={accent} transparent opacity={0.34} />
+          </lineSegments>
+
+          <points>
+            <bufferGeometry>
+              <bufferAttribute attach="attributes-position" args={[nodePositions, 3]} />
+            </bufferGeometry>
+            <pointsMaterial
+              map={dotTexture}
+              size={0.15}
+              color="#f5f5f5"
+              transparent
+              opacity={0.92}
+              depthWrite={false}
+              sizeAttenuation
+            />
+          </points>
         </group>
-      </Float>
+
+        <BinaryOrbit accent={accent} isMobile={isMobile} tier={tier} />
+
+        <mesh ref={ringARef}>
+          <torusGeometry args={[2.58, 0.015, 8, isMobile ? 48 : 72]} />
+          <meshBasicMaterial color={accent} transparent opacity={0.62} />
+        </mesh>
+        <mesh ref={ringBRef}>
+          <torusGeometry args={[2.9, 0.009, 6, isMobile ? 48 : 72]} />
+          <meshBasicMaterial color="#ffffff" transparent opacity={0.22} />
+        </mesh>
+      </group>
     </>
   );
 }
@@ -295,19 +290,31 @@ interface HeroSceneProps {
   active: boolean;
   scrollProgress: number;
   isMobile: boolean;
+  tier: PerformanceTier;
 }
 
-export default function HeroScene({ hat, active, scrollProgress, isMobile }: HeroSceneProps) {
+export default function HeroScene({
+  hat,
+  active,
+  scrollProgress,
+  isMobile,
+  tier,
+}: HeroSceneProps) {
+  const maxDpr = tier === 'high' ? 1.5 : 1.25;
   return (
     <Canvas
       frameloop={active ? 'always' : 'demand'}
-      dpr={[1, 2]}
+      dpr={[1, maxDpr]}
       camera={{ position: [0, 0, 6.2], fov: 44 }}
-      gl={{ antialias: !isMobile, alpha: true, powerPreference: 'high-performance' }}
+      gl={{
+        antialias: tier === 'high' && !isMobile,
+        alpha: true,
+        powerPreference: isMobile ? 'default' : 'high-performance',
+      }}
       className="h-full w-full"
       aria-hidden="true"
     >
-      <CyberGlobe hat={hat} scrollProgress={scrollProgress} isMobile={isMobile} />
+      <CyberGlobe hat={hat} scrollProgress={scrollProgress} isMobile={isMobile} tier={tier} />
     </Canvas>
   );
 }
