@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
-import { FileText, Menu, RefreshCw, X } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { FileText, Menu, X } from 'lucide-react';
 import { HAT_PROFILES } from '../data/hats';
 import { PROFILE_INFO } from '../data/portfolio';
 import type { HatId } from '../types/portfolio';
 
 interface NavbarProps {
   activeHat: HatId;
-  onSwitchProfile: () => void;
+  onToggleHat: (origin?: { x: number; y: number }) => void;
   onOpenResume: () => void;
 }
 
@@ -20,10 +21,11 @@ const NAV_LINKS = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export function Navbar({ activeHat, onSwitchProfile, onOpenResume }: NavbarProps) {
+export function Navbar({ activeHat, onToggleHat, onOpenResume }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const hat = HAT_PROFILES[activeHat];
+  const isBlue = activeHat === 'blue';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
@@ -31,6 +33,14 @@ export function Navbar({ activeHat, onSwitchProfile, onOpenResume }: NavbarProps
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  const handleToggle = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    onToggleHat({
+      x: e.clientX || rect.left + rect.width / 2,
+      y: e.clientY || rect.top + rect.height / 2,
+    });
+  };
 
   return (
     <header
@@ -76,8 +86,8 @@ export function Navbar({ activeHat, onSwitchProfile, onOpenResume }: NavbarProps
           ))}
         </ul>
 
-        {/* Right Controls */}
-        <div className="flex items-center gap-2 sm:gap-2.5">
+        {/* Right Controls: Resume + Sleek Dark/Light-style Red/Blue Hat Toggle */}
+        <div className="flex items-center gap-2 sm:gap-3">
           <button
             type="button"
             onClick={onOpenResume}
@@ -88,22 +98,58 @@ export function Navbar({ activeHat, onSwitchProfile, onOpenResume }: NavbarProps
             Resume
           </button>
 
+          {/* Compact pill toggle switch (Red Hat <-> Blue Hat) */}
           <button
             type="button"
-            onClick={onSwitchProfile}
-            className="inline-flex items-center gap-2 rounded-card border border-white/15 bg-[#141414]/90 px-2.5 py-1.5 text-xs font-medium text-off-white transition hover:border-white/35 hover:bg-[#1E1E1E] sm:px-3"
-            aria-label={`Active profile: ${hat.name}. Switch profile`}
+            role="switch"
+            aria-checked={isBlue}
+            onClick={handleToggle}
+            aria-label={`Switch mode (currently ${hat.name}: ${hat.badgeText}). Click to switch to ${
+              isBlue ? 'Red Hat' : 'Blue Hat'
+            }`}
+            title={`Switch to ${isBlue ? 'Red Hat (Ethical Hacker)' : 'Blue Hat (SOC Analyst)'}`}
+            className="relative inline-flex h-8 w-[64px] shrink-0 items-center rounded-full border bg-[#141414]/95 p-0.5 transition-colors duration-300 hover:bg-[#1D1D1D]"
+            style={{
+              borderColor: hat.accentSoft,
+              boxShadow: `0 0 14px -4px ${hat.accentGlow}`,
+            }}
           >
-            <img
-              src={PROFILE_INFO.avatarPath}
-              alt="Praveen S"
-              className="h-6 w-6 rounded-sm object-cover object-top ring-1"
-              style={{ '--tw-ring-color': hat.accent } as React.CSSProperties}
-            />
-            <span className="hidden font-mono text-[11px] uppercase tracking-wider sm:inline">
-              {hat.shortName} Hat
+            {/* Background labels */}
+            <span
+              aria-hidden="true"
+              className={`pointer-events-none absolute left-2 font-mono text-[9px] font-bold transition-opacity duration-200 ${
+                isBlue ? 'opacity-65 text-[#E50914]' : 'opacity-0'
+              }`}
+            >
+              R
             </span>
-            <RefreshCw className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
+            <span
+              aria-hidden="true"
+              className={`pointer-events-none absolute right-2 font-mono text-[9px] font-bold transition-opacity duration-200 ${
+                isBlue ? 'opacity-0' : 'opacity-65 text-[#2F80ED]'
+              }`}
+            >
+              B
+            </span>
+
+            {/* Sliding glowing knob with crisp mini portrait / colored indicator */}
+            <motion.span
+              layout
+              transition={{ type: 'spring', stiffness: 520, damping: 32 }}
+              className={`relative z-10 flex h-6 w-6 items-center justify-center rounded-full ${
+                isBlue ? 'ml-auto' : 'mr-auto'
+              }`}
+              style={{
+                backgroundColor: hat.accent,
+                boxShadow: `0 0 10px ${hat.accentGlow}`,
+              }}
+            >
+              <img
+                src={PROFILE_INFO.avatarPath}
+                alt=""
+                className="h-5 w-5 rounded-full object-cover object-top"
+              />
+            </motion.span>
           </button>
 
           <button
@@ -148,14 +194,21 @@ export function Navbar({ activeHat, onSwitchProfile, onOpenResume }: NavbarProps
             </button>
             <button
               type="button"
-              onClick={() => {
+              onClick={(e) => {
                 setMobileOpen(false);
-                onSwitchProfile();
+                handleToggle(e);
               }}
-              className="flex items-center justify-center gap-2 rounded-card border border-white/15 bg-[#141414] px-3 py-2.5 font-mono text-xs uppercase tracking-wider text-off-white"
+              className="flex items-center justify-center gap-2 rounded-card border px-3 py-2.5 font-mono text-xs uppercase tracking-wider text-off-white"
+              style={{
+                borderColor: hat.accentSoft,
+                backgroundColor: '#141414',
+              }}
             >
-              <RefreshCw className="h-3.5 w-3.5 text-muted" />
-              Switch Hat
+              <span
+                className="h-2.5 w-2.5 rounded-full"
+                style={{ backgroundColor: isBlue ? '#E50914' : '#2F80ED' }}
+              />
+              {isBlue ? 'Red Hat' : 'Blue Hat'}
             </button>
           </div>
         </div>

@@ -5,11 +5,12 @@ import type { HatId } from '../types/portfolio';
 
 interface FooterProps {
   activeHat: HatId;
-  onSwitchProfile: () => void;
+  onToggleHat: (origin?: { x: number; y: number }) => void;
 }
 
-export function Footer({ activeHat, onSwitchProfile }: FooterProps) {
+export function Footer({ activeHat, onToggleHat }: FooterProps) {
   const hat = HAT_PROFILES[activeHat];
+  const isBlue = activeHat === 'blue';
   const year = new Date().getFullYear();
 
   return (
@@ -42,10 +43,21 @@ export function Footer({ activeHat, onSwitchProfile }: FooterProps) {
         <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"
-            onClick={onSwitchProfile}
-            className="rounded-card border border-white/15 bg-[#141414] px-3 py-2 font-mono text-xs text-off-white/90 transition hover:border-white/40 hover:bg-[#1E1E1E]"
+            onClick={(e) => {
+              const rect = e.currentTarget.getBoundingClientRect();
+              onToggleHat({
+                x: e.clientX || rect.left + rect.width / 2,
+                y: e.clientY || rect.top + rect.height / 2,
+              });
+            }}
+            className="inline-flex items-center gap-2 rounded-card border border-white/15 bg-[#141414] px-3 py-2 font-mono text-xs text-off-white/90 transition hover:border-white/40 hover:bg-[#1E1E1E]"
           >
-            Switch Hat Profile
+            <span
+              className="h-2.5 w-2.5 rounded-full"
+              style={{ backgroundColor: isBlue ? '#E50914' : '#2F80ED' }}
+              aria-hidden="true"
+            />
+            Switch to {isBlue ? 'Red Hat' : 'Blue Hat'}
           </button>
           <a
             href={`mailto:${PROFILE_INFO.email}`}

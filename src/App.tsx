@@ -14,7 +14,6 @@ import { GlassShatter, type ShatterEvent } from './components/GlassShatter';
 import { Hero } from './components/Hero';
 import { MatrixRain } from './components/MatrixRain';
 import { Navbar } from './components/Navbar';
-import { ProfileSelector } from './components/ProfileSelector';
 import { ProjectsSection } from './components/ProjectsSection';
 import { ResumeModal } from './components/ResumeModal';
 import { SkillsSection } from './components/SkillsSection';
@@ -41,10 +40,8 @@ function readStoredHat(): HatId | null {
 
 export function App() {
   const reducedMotion = useReducedMotion();
-  const [storedInitial] = useState<HatId | null>(() => readStoredHat());
-  const [activeHat, setActiveHat] = useState<HatId>(storedInitial ?? 'red');
+  const [activeHat, setActiveHat] = useState<HatId>(() => readStoredHat() ?? 'red');
   const [showBoot, setShowBoot] = useState<boolean>(() => !reducedMotion);
-  const [showProfilePicker, setShowProfilePicker] = useState<boolean>(() => !storedInitial);
   const [resumeOpen, setResumeOpen] = useState(false);
   const [shatterEvent, setShatterEvent] = useState<ShatterEvent | null>(null);
   const [screenShaking, setScreenShaking] = useState(false);
@@ -58,21 +55,21 @@ export function App() {
 
   // GSAP ScrollTrigger section reveals
   useEffect(() => {
-    if (reducedMotion || showBoot || showProfilePicker) return;
+    if (reducedMotion || showBoot) return;
 
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>('.reveal-section').forEach((section) => {
         gsap.fromTo(
           section,
-          { opacity: 0, y: 28 },
+          { opacity: 0, y: 24 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.65,
+            duration: 0.6,
             ease: 'power2.out',
             scrollTrigger: {
               trigger: section,
-              start: 'top 86%',
+              start: 'top 88%',
               once: true,
             },
           }
@@ -81,43 +78,27 @@ export function App() {
     });
 
     return () => ctx.revert();
-  }, [reducedMotion, showBoot, showProfilePicker]);
+  }, [reducedMotion, showBoot]);
 
-  const triggerShatter = useCallback(
-    (origin?: { x: number; y: number }, intensity: 'full' | 'mini' = 'full') => {
-      if (reducedMotion) return;
-      const x = origin?.x ?? window.innerWidth / 2;
-      const y = origin?.y ?? window.innerHeight / 2;
-      setShatterEvent({ id: Date.now() + Math.random(), x, y, intensity });
-      if (intensity === 'full') {
-        setScreenShaking(true);
-        window.setTimeout(() => setScreenShaking(false), 400);
-      }
-    },
-    [reducedMotion]
-  );
-
-  const handleSelectHat = useCallback(
-    (hat: HatId, origin?: { x: number; y: number }) => {
-      setActiveHat(hat);
+  // Toggle Red Hat <-> Blue Hat with full glass-break shatter ONLY on mode change
+  const handleToggleHat = useCallback(
+    (origin?: { x: number; y: number }) => {
+      const nextHat: HatId = activeHat === 'red' ? 'blue' : 'red';
+      setActiveHat(nextHat);
       try {
-        localStorage.setItem(STORAGE_HAT_KEY, hat);
+        localStorage.setItem(STORAGE_HAT_KEY, nextHat);
       } catch {
         // Ignore storage errors
       }
-      triggerShatter(origin, 'full');
-      setShowProfilePicker(false);
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      if (!reducedMotion) {
+        const x = origin?.x ?? window.innerWidth - 70;
+        const y = origin?.y ?? 32;
+        setShatterEvent({ id: Date.now() + Math.random(), x, y, intensity: 'full' });
+        setScreenShaking(true);
+        window.setTimeout(() => setScreenShaking(false), 390);
+      }
     },
-    [triggerShatter]
-  );
-
-  const handleSkipPicker = useCallback(
-    (origin?: { x: number; y: number }) => {
-      triggerShatter(origin, 'full');
-      setShowProfilePicker(false);
-    },
-    [triggerShatter]
+    [activeHat, reducedMotion]
   );
 
   const handleBootDone = useCallback(() => {
@@ -136,7 +117,7 @@ export function App() {
       {/* Global Hat-colored cursor spotlight, trailing ring & click pulse */}
       <CyberCursor hat={activeHat} />
 
-      {/* Glass break shatter canvas overlay */}
+      {/* Glass break shatter canvas — ONLY triggered when switching Red Hat <-> Blue Hat */}
       <GlassShatter event={shatterEvent} hat={activeHat} />
 
       {/* Resume PDF modal */}
@@ -155,21 +136,10 @@ export function App() {
         {showBoot && <BootSequence onComplete={handleBootDone} />}
       </AnimatePresence>
 
-      {/* "Who's watching?" Hat profile selector */}
-      <AnimatePresence>
-        {!showBoot && showProfilePicker && (
-          <ProfileSelector
-            activeHat={activeHat}
-            onSelect={handleSelectHat}
-            onSkip={handleSkipPicker}
-          />
-        )}
-      </AnimatePresence>
-
-      {/* Main Portfolio Experience */}
+      {/* Main Portfolio Experience (lands directly with no blocking modal) */}
       <Navbar
         activeHat={activeHat}
-        onSwitchProfile={() => setShowProfilePicker(true)}
+        onToggleHat={handleToggleHat}
         onOpenResume={() => setResumeOpen(true)}
       />
 
@@ -189,7 +159,6 @@ export function App() {
           source={source}
           notice={notice}
           onRefresh={refresh}
-          onCardClick={(origin) => triggerShatter(origin, 'mini')}
         />
 
         <AwardsSection activeHat={activeHat} />
@@ -205,7 +174,7 @@ export function App() {
         <ContactSection activeHat={activeHat} onOpenResume={() => setResumeOpen(true)} />
       </main>
 
-      <Footer activeHat={activeHat} onSwitchProfile={() => setShowProfilePicker(true)} />
+      <Footer activeHat={activeHat} onToggleHat={handleToggleHat} />
     </div>
   );
 }
