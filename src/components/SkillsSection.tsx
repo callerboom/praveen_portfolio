@@ -1,57 +1,36 @@
 import { motion } from 'framer-motion';
 import { HAT_ORDER, HAT_PROFILES } from '../data/hats';
-import { SKILLS } from '../data/portfolio';
-import type { HatId, SkillItem } from '../types/portfolio';
+import type { HatId } from '../types/portfolio';
 
-function RadialSkill({ skill }: { skill: SkillItem }) {
-  const hat = HAT_PROFILES[skill.hat];
-  const radius = 28;
-  const circumference = 2 * Math.PI * radius;
-  const strokeDashoffset = circumference * (1 - skill.level / 100);
-
-  return (
-    <div className="group flex items-center gap-4 rounded-card border border-white/10 bg-[#161616] p-4 transition duration-200 hover:border-white/25 hover:bg-[#1D1D1D]">
-      <div className="relative flex h-16 w-16 shrink-0 items-center justify-center">
-        <svg className="h-16 w-16 -rotate-90" viewBox="0 0 68 68" aria-hidden="true">
-          <circle
-            cx="34"
-            cy="34"
-            r={radius}
-            fill="none"
-            stroke="rgba(255,255,255,0.1)"
-            strokeWidth="4.5"
-          />
-          <motion.circle
-            cx="34"
-            cy="34"
-            r={radius}
-            fill="none"
-            stroke={hat.accent}
-            strokeWidth="4.5"
-            strokeLinecap="round"
-            strokeDasharray={circumference}
-            initial={{ strokeDashoffset: circumference }}
-            whileInView={{ strokeDashoffset }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.8, ease: 'easeOut' }}
-          />
-        </svg>
-        <span className="font-mono text-xs font-semibold text-off-white">{skill.level}%</span>
-      </div>
-
-      <div className="min-w-0">
-        <span
-          className="font-mono text-[10px] uppercase tracking-wider"
-          style={{ color: hat.accent }}
-        >
-          {skill.category}
-        </span>
-        <h3 className="truncate text-sm font-bold text-off-white sm:text-base">{skill.name}</h3>
-        <p className="mt-0.5 line-clamp-2 text-xs text-muted">{skill.note}</p>
-      </div>
-    </div>
-  );
-}
+const FEATURED_PROJECTS = [
+  {
+    name: 'MailGuard',
+    category: 'Email Security · Blue Team',
+    description: 'A local-first email security platform with phishing scoring, encrypted OAuth token storage and audit logging.',
+    role: 'Built the application workflow and security-focused features across the API and user interface.',
+    stack: ['Python', 'FastAPI', 'React', 'SQLite', 'AES-256-GCM'],
+    url: 'https://github.com/callerboom/mail_guard',
+    hat: 'blue' as HatId,
+  },
+  {
+    name: 'PatchShield',
+    category: 'AI-assisted WAF · AppSec',
+    description: 'An AI-assisted Web Application Firewall and virtual-patching gateway designed to help identify and block suspicious web requests.',
+    role: 'Worked on the WAF gateway, request inspection flow and the project’s web interface.',
+    stack: ['Python', 'FastAPI', 'React', 'Web Security'],
+    url: 'https://github.com/callerboom/firewall',
+    hat: 'blue' as HatId,
+  },
+  {
+    name: 'QUANT — Post-Quantum Communication',
+    category: 'Post-Quantum Cryptography · Security Research',
+    description: 'A secure communication project exploring NIST post-quantum cryptography for protecting messages and exchanged data.',
+    role: 'Worked on the secure communication workflow and integration of post-quantum cryptographic components.',
+    stack: ['ML-KEM-768', 'AES-256-GCM', 'ML-DSA-65', 'Python'],
+    url: 'https://github.com/callerboom/POST-QUANT-COMMUNICATION',
+    hat: 'red' as HatId,
+  },
+];
 
 interface SkillsSectionProps {
   activeHat: HatId;
@@ -67,49 +46,56 @@ export function SkillsSection({ activeHat }: SkillsSectionProps) {
       className="reveal-section relative z-10 mx-auto max-w-[1440px] scroll-mt-20 px-4 py-14 sm:px-8 lg:px-12"
     >
       <div className="mb-7 border-b border-white/10 pb-4">
-        <p
-          className="font-mono text-xs uppercase tracking-[0.22em]"
-          style={{ color: activeProfile.accent }}
-        >
-          Genres · Capabilities by Hat Colour
+        <p className="font-mono text-xs uppercase tracking-[0.22em]" style={{ color: activeProfile.accent }}>
+          Practical Work · Featured Builds
         </p>
-        <h2
-          className="glitch-hover mt-1 font-display text-4xl tracking-wide text-off-white sm:text-5xl"
-          data-text="SKILLS"
-        >
-          SKILLS
+        <h2 className="glitch-hover mt-1 font-display text-4xl tracking-wide text-off-white sm:text-5xl" data-text="SKILLS IN ACTION">
+          SKILLS IN ACTION
         </h2>
         <p className="mt-1 text-sm text-muted">
-          Core security and engineering domains grouped by hat perspective. Rings reflect relative
-          hands-on focus across projects and coursework.
+          Selected projects demonstrating hands-on security engineering and development. No self-rated skill percentages.
         </p>
       </div>
 
-      <div className="space-y-8">
-        {orderedHats.map((hatId) => {
-          const profile = HAT_PROFILES[hatId];
-          const group = SKILLS.filter((s) => s.hat === hatId);
-          if (group.length === 0) return null;
-
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {FEATURED_PROJECTS.map((project) => {
+          const profile = HAT_PROFILES[project.hat];
           return (
-            <div key={hatId}>
-              <div className="mb-3 flex flex-wrap items-center gap-2.5">
-                <span
-                  className="h-2.5 w-2.5 rounded-full"
-                  style={{ backgroundColor: profile.accent }}
-                  aria-hidden="true"
-                />
-                <h3 className="font-display text-2xl tracking-wide text-off-white">
-                  {profile.name}
-                </h3>
-                <span className="font-mono text-xs text-muted">{profile.tagline}</span>
+            <motion.article
+              key={project.name}
+              whileHover={{ y: -4 }}
+              className="flex h-full flex-col rounded-card border border-white/10 bg-[#161616] p-5 transition-colors hover:border-white/25"
+            >
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono text-[10px] uppercase tracking-wider" style={{ color: profile.accent }}>
+                  {project.category}
+                </span>
+                <span className="rounded border border-white/10 px-2 py-1 font-mono text-[10px] text-muted">
+                  {profile.shortName}
+                </span>
               </div>
-              <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-                {group.map((skill) => (
-                  <RadialSkill key={skill.name} skill={skill} />
+              <h3 className="font-display text-2xl tracking-wide text-off-white">{project.name}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-off-white/75">{project.description}</p>
+              <div className="mt-4 rounded border border-white/10 bg-black/20 p-3">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-muted">My contribution</p>
+                <p className="mt-1 text-xs leading-relaxed text-off-white/80">{project.role}</p>
+              </div>
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {project.stack.map((item) => (
+                  <span key={item} className="rounded border border-white/10 bg-white/5 px-2 py-1 font-mono text-[10px] text-off-white/75">
+                    {item}
+                  </span>
                 ))}
               </div>
-            </div>
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-5 inline-flex items-center justify-center rounded-card border border-white/15 px-3 py-2 font-mono text-xs text-off-white transition hover:bg-white/10"
+              >
+                View source on GitHub ↗
+              </a>
+            </motion.article>
           );
         })}
       </div>
