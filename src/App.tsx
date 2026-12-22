@@ -10,11 +10,13 @@ import { ContactSection } from './components/ContactSection';
 import { CyberCursor } from './components/CyberCursor';
 import { ExperienceSection } from './components/ExperienceSection';
 import { Footer } from './components/Footer';
+import { GlassShatter, type ShatterEvent } from './components/GlassShatter';
 import { Hero } from './components/Hero';
 import { MatrixRain } from './components/MatrixRain';
 import { Navbar } from './components/Navbar';
 import { ProfileSelector } from './components/ProfileSelector';
 import { ProjectsSection } from './components/ProjectsSection';
+import { ResumeModal } from './components/ResumeModal';
 import { SkillsSection } from './components/SkillsSection';
 import { applyHatTheme } from './data/hats';
 import { CERTIFICATIONS, HACKATHONS_AWARDS } from './data/portfolio';
@@ -43,6 +45,9 @@ export function App() {
   const [activeHat, setActiveHat] = useState<HatId>(storedInitial ?? 'red');
   const [showBoot, setShowBoot] = useState<boolean>(() => !reducedMotion);
   const [showProfilePicker, setShowProfilePicker] = useState<boolean>(() => !storedInitial);
+  const [resumeOpen, setResumeOpen] = useState(false);
+  const [shatterEvent, setShatterEvent] = useState<ShatterEvent | null>(null);
+  const [screenShaking, setScreenShaking] = useState(false);
 
   const { repos, loading, source, notice, refresh } = useGitHubRepos();
 
@@ -78,32 +83,64 @@ export function App() {
     return () => ctx.revert();
   }, [reducedMotion, showBoot, showProfilePicker]);
 
-  const handleSelectHat = useCallback((hat: HatId) => {
-    setActiveHat(hat);
-    try {
-      localStorage.setItem(STORAGE_HAT_KEY, hat);
-    } catch {
-      // Ignore storage errors
-    }
-    setShowProfilePicker(false);
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }, []);
+  const triggerShatter = useCallback(
+    (origin?: { x: number; y: number }, intensity: 'full' | 'mini' = 'full') => {
+      if (reducedMotion) return;
+      const x = origin?.x ?? window.innerWidth / 2;
+      const y = origin?.y ?? window.innerHeight / 2;
+      setShatterEvent({ id: Date.now() + Math.random(), x, y, intensity });
+      if (intensity === 'full') {
+        setScreenShaking(true);
+        window.setTimeout(() => setScreenShaking(false), 400);
+      }
+    },
+    [reducedMotion]
+  );
 
-  const handleSkipPicker = useCallback(() => {
-    setShowProfilePicker(false);
-  }, []);
+  const handleSelectHat = useCallback(
+    (hat: HatId, origin?: { x: number; y: number }) => {
+      setActiveHat(hat);
+      try {
+        localStorage.setItem(STORAGE_HAT_KEY, hat);
+      } catch {
+        // Ignore storage errors
+      }
+      triggerShatter(origin, 'full');
+      setShowProfilePicker(false);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    },
+    [triggerShatter]
+  );
+
+  const handleSkipPicker = useCallback(
+    (origin?: { x: number; y: number }) => {
+      triggerShatter(origin, 'full');
+      setShowProfilePicker(false);
+    },
+    [triggerShatter]
+  );
 
   const handleBootDone = useCallback(() => {
     setShowBoot(false);
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-transparent text-off-white">
+    <div
+      className={`relative min-h-screen bg-transparent text-off-white ${
+        screenShaking ? 'screen-shake' : ''
+      }`}
+    >
       {/* Crisp 0/1 binary rain flowing in the background */}
       <MatrixRain hat={activeHat} />
 
       {/* Global Hat-colored cursor spotlight, trailing ring & click pulse */}
       <CyberCursor hat={activeHat} />
+
+      {/* Glass break shatter canvas overlay */}
+      <GlassShatter event={shatterEvent} hat={activeHat} />
+
+      {/* Resume PDF modal */}
+      <ResumeModal open={resumeOpen} activeHat={activeHat} onClose={() => setResumeOpen(false)} />
 
       {/* Skip-to-content link for keyboard accessibility */}
       <a
@@ -130,7 +167,11 @@ export function App() {
       </AnimatePresence>
 
       {/* Main Portfolio Experience */}
-      <Navbar activeHat={activeHat} onSwitchProfile={() => setShowProfilePicker(true)} />
+      <Navbar
+        activeHat={activeHat}
+        onSwitchProfile={() => setShowProfilePicker(true)}
+        onOpenResume={() => setResumeOpen(true)}
+      />
 
       <main id="main-content" className="relative z-10">
         <Hero
@@ -138,6 +179,7 @@ export function App() {
           repoCount={repos.length}
           certCount={CERTIFICATIONS.length}
           awardCount={HACKATHONS_AWARDS.length}
+          onOpenResume={() => setResumeOpen(true)}
         />
 
         <ProjectsSection
@@ -147,6 +189,7 @@ export function App() {
           source={source}
           notice={notice}
           onRefresh={refresh}
+          onCardClick={(origin) => triggerShatter(origin, 'mini')}
         />
 
         <AwardsSection activeHat={activeHat} />
@@ -157,9 +200,9 @@ export function App() {
 
         <SkillsSection activeHat={activeHat} />
 
-        <AboutSection activeHat={activeHat} />
+        <AboutSection activeHat={activeHat} onOpenResume={() => setResumeOpen(true)} />
 
-        <ContactSection activeHat={activeHat} />
+        <ContactSection activeHat={activeHat} onOpenResume={() => setResumeOpen(true)} />
       </main>
 
       <Footer activeHat={activeHat} onSwitchProfile={() => setShowProfilePicker(true)} />

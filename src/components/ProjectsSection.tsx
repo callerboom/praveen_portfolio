@@ -32,9 +32,10 @@ interface RepoCardProps {
   repo: PortfolioRepo;
   activeHat: HatId;
   highlight?: boolean;
+  onCardClick?: (origin: { x: number; y: number }) => void;
 }
 
-function RepoCard({ repo, activeHat, highlight = false }: RepoCardProps) {
+function RepoCard({ repo, activeHat, highlight = false, onCardClick }: RepoCardProps) {
   const hat = HAT_PROFILES[activeHat];
   const langColor = (repo.language && LANG_COLORS[repo.language]) || hat.accent;
   const isHatMatch = repo.hats.includes(activeHat);
@@ -140,6 +141,7 @@ function RepoCard({ repo, activeHat, highlight = false }: RepoCardProps) {
               href={repo.html_url}
               target="_blank"
               rel="noreferrer"
+              onClick={(e) => onCardClick?.({ x: e.clientX, y: e.clientY })}
               className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-card border border-white/15 bg-white/5 px-3 py-2 font-mono text-xs font-medium text-off-white transition hover:border-white/40 hover:bg-white/15"
             >
               <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -150,6 +152,7 @@ function RepoCard({ repo, activeHat, highlight = false }: RepoCardProps) {
                 href={repo.homepage}
                 target="_blank"
                 rel="noreferrer"
+                onClick={(e) => onCardClick?.({ x: e.clientX, y: e.clientY })}
                 className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-card px-3 py-2 font-mono text-xs font-semibold transition hover:opacity-90"
                 style={{
                   backgroundColor: hat.accent,
@@ -174,6 +177,7 @@ interface ProjectsSectionProps {
   source: RepoSource;
   notice: string | null;
   onRefresh: () => void;
+  onCardClick?: (origin: { x: number; y: number }) => void;
 }
 
 export function ProjectsSection({
@@ -183,6 +187,7 @@ export function ProjectsSection({
   source,
   notice,
   onRefresh,
+  onCardClick,
 }: ProjectsSectionProps) {
   const hat = HAT_PROFILES[activeHat];
   const [query, setQuery] = useState('');
@@ -379,7 +384,13 @@ export function ProjectsSection({
             badge={`${hatPicks.length} repos`}
           >
             {hatPicks.map((repo) => (
-              <RepoCard key={`hat-${repo.id}`} repo={repo} activeHat={activeHat} highlight />
+              <RepoCard
+                key={`hat-${repo.id}`}
+                repo={repo}
+                activeHat={activeHat}
+                highlight
+                onCardClick={onCardClick}
+              />
             ))}
           </ContentRow>
 
@@ -390,7 +401,12 @@ export function ProjectsSection({
             badge="Newest first"
           >
             {latestUploads.map((repo) => (
-              <RepoCard key={`latest-${repo.id}`} repo={repo} activeHat={activeHat} />
+              <RepoCard
+                key={`latest-${repo.id}`}
+                repo={repo}
+                activeHat={activeHat}
+                onCardClick={onCardClick}
+              />
             ))}
           </ContentRow>
 
@@ -403,7 +419,12 @@ export function ProjectsSection({
               badge={`${groupRepos.length}`}
             >
               {groupRepos.map((repo) => (
-                <RepoCard key={`lang-${lang}-${repo.id}`} repo={repo} activeHat={activeHat} />
+                <RepoCard
+                  key={`lang-${lang}-${repo.id}`}
+                  repo={repo}
+                  activeHat={activeHat}
+                  onCardClick={onCardClick}
+                />
               ))}
             </ContentRow>
           ))}

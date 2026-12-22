@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
-import { Menu, RefreshCw, X } from 'lucide-react';
+import { FileText, Menu, RefreshCw, X } from 'lucide-react';
 import { HAT_PROFILES } from '../data/hats';
 import { PROFILE_INFO } from '../data/portfolio';
 import type { HatId } from '../types/portfolio';
-import { HatIcon } from './HatIcon';
 
 interface NavbarProps {
   activeHat: HatId;
   onSwitchProfile: () => void;
+  onOpenResume: () => void;
 }
 
 const NAV_LINKS = [
@@ -20,7 +20,7 @@ const NAV_LINKS = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export function Navbar({ activeHat, onSwitchProfile }: NavbarProps) {
+export function Navbar({ activeHat, onSwitchProfile, onOpenResume }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const hat = HAT_PROFILES[activeHat];
@@ -77,7 +77,17 @@ export function Navbar({ activeHat, onSwitchProfile }: NavbarProps) {
         </ul>
 
         {/* Right Controls */}
-        <div className="flex items-center gap-2.5 sm:gap-3">
+        <div className="flex items-center gap-2 sm:gap-2.5">
+          <button
+            type="button"
+            onClick={onOpenResume}
+            className="hidden items-center gap-1.5 rounded-card border border-white/15 bg-[#141414]/90 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-off-white transition hover:border-white/40 hover:bg-[#1E1E1E] sm:inline-flex"
+            aria-label="Open Resume PDF"
+          >
+            <FileText className="h-3.5 w-3.5" style={{ color: hat.accent }} aria-hidden="true" />
+            Resume
+          </button>
+
           <button
             type="button"
             onClick={onSwitchProfile}
@@ -124,17 +134,30 @@ export function Navbar({ activeHat, onSwitchProfile }: NavbarProps) {
               </li>
             ))}
           </ul>
-          <button
-            type="button"
-            onClick={() => {
-              setMobileOpen(false);
-              onSwitchProfile();
-            }}
-            className="mt-3 flex w-full items-center justify-center gap-2 rounded-card border border-white/15 bg-[#141414] px-4 py-2.5 font-mono text-xs uppercase tracking-wider text-off-white"
-          >
-            <HatIcon hat={activeHat} size={22} />
-            Switch Hat Profile
-          </button>
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenResume();
+              }}
+              className="flex items-center justify-center gap-2 rounded-card border border-white/15 bg-[#141414] px-3 py-2.5 font-mono text-xs uppercase tracking-wider text-off-white"
+            >
+              <FileText className="h-3.5 w-3.5" style={{ color: hat.accent }} />
+              Resume
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onSwitchProfile();
+              }}
+              className="flex items-center justify-center gap-2 rounded-card border border-white/15 bg-[#141414] px-3 py-2.5 font-mono text-xs uppercase tracking-wider text-off-white"
+            >
+              <RefreshCw className="h-3.5 w-3.5 text-muted" />
+              Switch Hat
+            </button>
+          </div>
         </div>
       )}
     </header>

@@ -1,13 +1,14 @@
-import { Github, GraduationCap, Linkedin, Mail, MapPin, Target } from 'lucide-react';
+import { FileText, Github, GraduationCap, Linkedin, Mail, MapPin, Target } from 'lucide-react';
 import { HAT_PROFILES } from '../data/hats';
 import { PROFILE_INFO } from '../data/portfolio';
 import type { HatId } from '../types/portfolio';
 
 interface AboutSectionProps {
   activeHat: HatId;
+  onOpenResume: () => void;
 }
 
-export function AboutSection({ activeHat }: AboutSectionProps) {
+export function AboutSection({ activeHat, onOpenResume }: AboutSectionProps) {
   const hat = HAT_PROFILES[activeHat];
 
   return (
@@ -111,6 +112,15 @@ export function AboutSection({ activeHat }: AboutSectionProps) {
                 <Github className="h-4 w-4" aria-hidden="true" />
                 GitHub
               </a>
+              <button
+                type="button"
+                onClick={onOpenResume}
+                className="inline-flex items-center gap-2 rounded-card px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider transition hover:opacity-90"
+                style={{ backgroundColor: hat.accent, color: hat.accentInk }}
+              >
+                <FileText className="h-4 w-4" aria-hidden="true" />
+                View Resume
+              </button>
             </div>
           </article>
 
@@ -123,10 +133,16 @@ export function AboutSection({ activeHat }: AboutSectionProps) {
               <h3 className="font-display text-2xl tracking-wide text-off-white">
                 {PROFILE_INFO.degree}
               </h3>
-              <p className="mt-1 text-sm text-off-white/85">{PROFILE_INFO.college}</p>
+              <p className="mt-1 text-sm text-off-white/85">
+                {PROFILE_INFO.college} · CGPA {PROFILE_INFO.cgpa}
+              </p>
+              <p className="mt-2 border-t border-white/10 pt-2 text-xs text-off-white/75">
+                <strong className="text-off-white/90">{PROFILE_INFO.hsc.title}</strong> ({PROFILE_INFO.hsc.date}) — {PROFILE_INFO.hsc.score}
+                <span className="block text-muted">{PROFILE_INFO.hsc.school}</span>
+              </p>
               <p className="mt-2 inline-flex items-center gap-1.5 font-mono text-xs text-muted">
                 <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                {PROFILE_INFO.location}
+                {PROFILE_INFO.location} · {PROFILE_INFO.activities[0]}
               </p>
             </div>
 

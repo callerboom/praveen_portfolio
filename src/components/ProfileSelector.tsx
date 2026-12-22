@@ -7,8 +7,8 @@ import type { HatId } from '../types/portfolio';
 
 interface ProfileSelectorProps {
   activeHat: HatId;
-  onSelect: (hat: HatId) => void;
-  onSkip: () => void;
+  onSelect: (hat: HatId, origin?: { x: number; y: number }) => void;
+  onSkip: (origin?: { x: number; y: number }) => void;
 }
 
 export function ProfileSelector({ activeHat, onSelect, onSkip }: ProfileSelectorProps) {
@@ -37,7 +37,7 @@ export function ProfileSelector({ activeHat, onSelect, onSkip }: ProfileSelector
         </div>
         <button
           type="button"
-          onClick={onSkip}
+          onClick={(e) => onSkip({ x: e.clientX || window.innerWidth / 2, y: e.clientY || window.innerHeight / 2 })}
           className="inline-flex items-center gap-1.5 rounded-card border border-white/20 px-3.5 py-2 font-mono text-xs uppercase tracking-wider text-off-white transition hover:border-white/50 hover:bg-white/10"
         >
           Skip
@@ -98,7 +98,12 @@ export function ProfileSelector({ activeHat, onSelect, onSkip }: ProfileSelector
                 onMouseLeave={() => setHoveredHat(null)}
                 onFocus={() => setHoveredHat(profile.id)}
                 onBlur={() => setHoveredHat(null)}
-                onClick={() => onSelect(profile.id)}
+                onClick={(e) =>
+                  onSelect(profile.id, {
+                    x: e.clientX || window.innerWidth / 2,
+                    y: e.clientY || window.innerHeight / 2,
+                  })
+                }
                 className="group perspective-1000 relative flex flex-col items-center rounded-card border bg-[#141414] p-6 text-center transition-all duration-300 sm:p-8"
                 style={{
                   borderColor:
@@ -164,7 +169,7 @@ export function ProfileSelector({ activeHat, onSelect, onSkip }: ProfileSelector
           </span>
           <button
             type="button"
-            onClick={onSkip}
+            onClick={(e) => onSkip({ x: e.clientX || window.innerWidth / 2, y: e.clientY || window.innerHeight / 2 })}
             className="font-mono text-xs uppercase tracking-wider text-off-white/80 underline decoration-white/30 underline-offset-4 transition hover:text-white hover:decoration-white"
           >
             Continue directly to portfolio (Recruiter fast-track)

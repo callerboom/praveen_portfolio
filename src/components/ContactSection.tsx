@@ -1,14 +1,15 @@
 import { useState } from 'react';
-import { Check, Github, Linkedin, Mail, Send, Terminal } from 'lucide-react';
+import { Check, FileText, Github, Linkedin, Mail, Send, Terminal } from 'lucide-react';
 import { HAT_PROFILES } from '../data/hats';
 import { PROFILE_INFO } from '../data/portfolio';
 import type { HatId } from '../types/portfolio';
 
 interface ContactSectionProps {
   activeHat: HatId;
+  onOpenResume: () => void;
 }
 
-export function ContactSection({ activeHat }: ContactSectionProps) {
+export function ContactSection({ activeHat, onOpenResume }: ContactSectionProps) {
   const hat = HAT_PROFILES[activeHat];
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -118,6 +119,22 @@ export function ContactSection({ activeHat }: ContactSectionProps) {
                 </div>
                 <span className="font-mono text-sm text-muted">→</span>
               </a>
+
+              {/* Resume — clean label only, opens preview & download */}
+              <button
+                type="button"
+                onClick={onOpenResume}
+                aria-label="View or download Resume PDF"
+                className="flex w-full items-center justify-between gap-3 rounded-card border border-white/15 bg-black/40 p-4 text-left transition hover:border-white/40 hover:bg-white/10"
+              >
+                <div className="flex items-center gap-3.5">
+                  <FileText className="h-5 w-5 shrink-0" style={{ color: hat.accent }} aria-hidden="true" />
+                  <span className="font-mono text-sm font-semibold uppercase tracking-wider text-off-white">
+                    Resume
+                  </span>
+                </div>
+                <span className="font-mono text-sm text-muted">→</span>
+              </button>
             </div>
           </div>
         </div>

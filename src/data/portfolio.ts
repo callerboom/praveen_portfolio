@@ -11,10 +11,20 @@ export const PROFILE_INFO = {
   handle: 'callerboom',
   college: 'Paavai Engineering College (Autonomous)',
   location: 'Namakkal, Tamil Nadu, India',
-  degree: 'B.E. Cyber Security — Final Year',
+  hometown: 'Krishnagiri, Tamil Nadu',
+  degree: 'B.E. Cyber Security — Final Year (Expected 2027)',
+  cgpa: '7.3',
+  hsc: {
+    title: 'Higher Secondary Certificate (HSC)',
+    school: 'St. Kanakadasa Matric Hr. Sec. School, Ammeri',
+    date: 'Mar 2023',
+    score: '416 / 600',
+  },
+  activities: ['NSS Volunteer — Paavai Engineering College'],
   githubUrl: 'https://github.com/callerboom',
   githubApiUrl: 'https://api.github.com/users/callerboom/repos?per_page=100&sort=updated',
   linkedinUrl: 'https://www.linkedin.com/in/praveen-s-6128922b0',
+  resumePath: './Praveen_S_Resume.pdf',
   avatarPath: './profile.jpg',
   heroEmblems: {
     red: './hats/ethical-hacker.png',
@@ -205,6 +215,17 @@ export const HACKATHONS_AWARDS: HackathonAward[] = [
       },
     ],
   },
+  {
+    id: 'nciicait-2k26',
+    title: 'Paper Presentation — “Smart Security Assistant”',
+    organizer: 'NCIICAIT 2K26',
+    date: 'Mar 2026',
+    badge: 'Paper Presentation',
+    eventType: 'National Conference',
+    description:
+      'Presented a technical research paper titled “Smart Security Assistant” exploring intelligent security assistance concepts.',
+    hats: ['blue', 'red'],
+  },
 ];
 
 export const CERTIFICATIONS: CertificateItem[] = [
@@ -262,7 +283,7 @@ export const CERTIFICATIONS: CertificateItem[] = [
     id: 'google-cloud-cyber',
     title: 'Google Cloud Cybersecurity Certificate',
     issuer: 'Google Cloud',
-    date: 'Verified Badge',
+    date: 'Jul 2026',
     imagePath: './certs/google-cloud-cybersecurity.jpg',
     kind: 'badge',
     hats: ['blue'],
@@ -370,6 +391,16 @@ export const CERTIFICATIONS: CertificateItem[] = [
 
 export const EXPERIENCE: ExperienceItem[] = [
   {
+    id: 'eduphoenix-intern',
+    role: 'Cyber Security Intern',
+    organization: 'Eduphoenix Solutions',
+    via: 'Internship',
+    date: '03 Jan 2026 – 03 Feb 2026',
+    description:
+      'Completed a hands-on cybersecurity internship covering core fundamentals and practical security exercises, and was recognised for punctuality, hard work, and initiative.',
+    hats: ['red', 'blue'],
+  },
+  {
     id: 'blackcoffer-ambassador',
     role: 'Campus Ambassador',
     organization: 'Blackcoffer',
@@ -386,13 +417,13 @@ export const EXPERIENCE: ExperienceItem[] = [
 
 export const SKILLS: SkillItem[] = [
   { name: 'Ethical Hacking', category: 'Offensive', level: 82, hat: 'red', note: 'Scoping, recon, vulnerability labs & reporting' },
+  { name: 'Vulnerability Assessment', category: 'Offensive', level: 80, hat: 'red', note: 'Pentesting fundamentals, Nmap & testing workflows' },
   { name: 'API Security', category: 'Offensive / AppSec', level: 78, hat: 'red', note: 'CAPIJ certified REST API testing fundamentals' },
   { name: 'Web (JavaScript)', category: 'AppSec', level: 74, hat: 'red', note: 'LFS184 JS security, React UI & client-side hygiene' },
-  { name: 'Python', category: 'Engineering', level: 86, hat: 'red', note: 'Security tooling, FastAPI backends & automation' },
-  { name: 'Cyber Security', category: 'Defense', level: 85, hat: 'blue', note: 'CIA triad, hardening, risk & critical infrastructure' },
+  { name: 'Python & Pytest', category: 'Engineering', level: 86, hat: 'red', note: 'Security tooling, FastAPI backends & automated testing' },
+  { name: 'Wireshark & Packet Analysis', category: 'Network / SOC', level: 82, hat: 'blue', note: 'Encrypted traffic & data-in-transit security testing' },
+  { name: 'Cyber Security', category: 'Defense', level: 85, hat: 'blue', note: 'Network security, hardening & critical infrastructure' },
+  { name: 'Linux & Nmap', category: 'Operations', level: 80, hat: 'blue', note: 'CLI administration, scanning & lab environments' },
   { name: 'Google Cloud Security', category: 'Cloud Defense', level: 72, hat: 'blue', note: 'Google Cloud Cybersecurity & ML API skill badges' },
-  { name: 'Databases', category: 'Data & Backend', level: 76, hat: 'blue', note: 'SQLite, relational design & Python DB integration' },
-  { name: 'Power BI', category: 'Analytics', level: 70, hat: 'blue', note: 'Dashboards, telemetry visuals & KPI reporting' },
-  { name: 'Blockchain Basics', category: 'Research', level: 68, hat: 'blue', note: 'Distributed ledgers, hashing & consensus basics' },
-  { name: 'Security Awareness', category: 'Ethics', level: 88, hat: 'blue', note: 'Responsible disclosure & privacy-first principles' },
+  { name: 'Databases & Power BI', category: 'Data & Telemetry', level: 74, hat: 'blue', note: 'SQLite, Python DB integration & KPI dashboards' },
 ];

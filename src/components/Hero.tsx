@@ -7,7 +7,7 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion';
-import { Info, Play, ShieldCheck } from 'lucide-react';
+import { FileText, Info, Play, ShieldCheck } from 'lucide-react';
 import { HAT_PROFILES } from '../data/hats';
 import { PROFILE_INFO } from '../data/portfolio';
 import { useInView } from '../hooks/useInView';
@@ -21,9 +21,10 @@ interface HeroProps {
   repoCount: number;
   certCount: number;
   awardCount: number;
+  onOpenResume: () => void;
 }
 
-export function Hero({ activeHat, repoCount, certCount, awardCount }: HeroProps) {
+export function Hero({ activeHat, repoCount, certCount, awardCount, onOpenResume }: HeroProps) {
   const hat = HAT_PROFILES[activeHat];
   const reducedMotion = useReducedMotion();
   const { ref: sectionRef, isInView } = useInView<HTMLElement>('100px');
@@ -239,6 +240,14 @@ export function Hero({ activeHat, repoCount, certCount, awardCount }: HeroProps)
               <Info className="h-4 w-4" aria-hidden="true" />
               Contact
             </a>
+            <button
+              type="button"
+              onClick={onOpenResume}
+              className="inline-flex items-center gap-2 rounded-card border border-white/20 bg-black/50 px-5 py-3 text-sm font-semibold text-off-white backdrop-blur-sm transition duration-200 hover:border-white/50 hover:bg-white/15 sm:px-6 sm:text-base"
+            >
+              <FileText className="h-4 w-4" style={{ color: hat.accent }} aria-hidden="true" />
+              Resume
+            </button>
           </div>
 
           {/* Real, verifiable metadata strip */}
