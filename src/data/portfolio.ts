@@ -218,17 +218,49 @@ export const HACKATHONS_AWARDS: HackathonAward[] = [
   {
     id: 'nciicait-2k26',
     title: 'Paper Presentation — “Smart Security Assistant”',
-    organizer: 'NCIICAIT 2K26',
-    date: 'Mar 2026',
+    organizer: 'Selvam College of Technology (Autonomous), Namakkal',
+    date: '28 Mar 2026',
     badge: 'Paper Presentation',
-    eventType: 'National Conference',
+    eventType: 'National Conference (NCIICAIT 2K26)',
     description:
-      'Presented a technical research paper titled “Smart Security Assistant” exploring intelligent security assistance concepts.',
+      'Participated and presented a research paper entitled “Smart Security Assistant” at the National Conference on Innovations in Information, Computing, and Artificial Intelligence Technology (NCIICAIT 2K26), organized by the Departments of AI&DS, CSE & IT.',
     hats: ['blue', 'red'],
+    galleryImages: [
+      {
+        src: './gallery/nciicait-2k26.jpg',
+        caption: 'NCIICAIT 2K26 — Paper Presentation Certificate',
+        alt: 'NCIICAIT 2K26 certificate from Selvam College of Technology for presenting Smart Security Assistant',
+      },
+    ],
   },
 ];
 
 export const CERTIFICATIONS: CertificateItem[] = [
+  {
+    id: 'red-team-leaders-offensive-agent-ai',
+    title: 'Offensive Agent AI Course',
+    issuer: 'Red Team Leaders',
+    date: '24 Aug 2026',
+    credentialId: '4cfa2ab27b85bdc8',
+    verifyUrl: 'https://courses.redteamleaders.com/completion/4cfa2ab27b85bdc8',
+    imagePath: './certs/red-team-leaders-offensive-agent-ai.jpg',
+    kind: 'certificate',
+    hats: ['red'],
+    summary: 'Completed offensive AI and agent-assisted red-team concepts training by Red Team Leaders (Founder & Instructor: Joas A Santos).',
+    accentTone: '#E50914',
+  },
+  {
+    id: 'linkedin-web-security',
+    title: 'Programming Foundations: Web Security (2019)',
+    issuer: 'LinkedIn Learning',
+    date: '01 Jul 2026',
+    credentialId: 'b69713578721be6b524506058018b61f61d16f56e7763043f97ba8fea80da767',
+    imagePath: './certs/linkedin-web-security.jpg',
+    kind: 'certificate',
+    hats: ['red', 'blue'],
+    summary: '2h 17m course covering Web Application Security fundamentals, common web risks, and secure coding practices.',
+    accentTone: '#0A66C2',
+  },
   {
     id: 'guvi-advanced-cyber',
     title: 'Advanced Cyber Security and Ethical Hacking — Security Expert Training',
@@ -394,10 +426,12 @@ export const EXPERIENCE: ExperienceItem[] = [
     id: 'eduphoenix-intern',
     role: 'Cyber Security Intern',
     organization: 'Eduphoenix Solutions',
-    via: 'Internship',
+    via: 'AICTE & MSME Approved Internship',
     date: '03 Jan 2026 – 03 Feb 2026',
+    credentialId: 'USN: 622123111075',
+    certificateImage: './gallery/eduphoenix-internship.jpg',
     description:
-      'Completed a hands-on cybersecurity internship covering core fundamentals and practical security exercises, and was recognised for punctuality, hard work, and initiative.',
+      'Completed a hands-on Cyber Security internship at Eduphoenix Private Limited (certified by Director Garvit Garg). Recognised as punctual, hardworking, and inquisitive during the program.',
     hats: ['red', 'blue'],
   },
   {
