@@ -56,28 +56,28 @@ export const REPO_OVERRIDES: Record<string, RepoOverride> = {
     displayName: 'MailGuard',
     description:
       'Local-first Gmail automation and email security platform (FastAPI, React & Windows desktop) featuring phishing scoring, AES-256-GCM encrypted OAuth tokens, read-only defaults, and full audit logs.',
-    hats: ['blue', 'white', 'grey'],
+    hats: ['blue', 'red'],
     highlights: ['Local-First SQLite', 'AES-256-GCM', 'Phishing Scoring', 'Audit Logs'],
   },
   'post-quant-communication': {
     displayName: 'QUANT — Post-Quantum Comm',
     description:
       'Quantum-resistant secure communication suite (chat, encrypted mail, file vault & cyber-attack simulation lab) powered by NIST Post-Quantum Cryptography (FIPS 203/204/205) via liboqs.',
-    hats: ['grey', 'blue', 'red'],
+    hats: ['red', 'blue'],
     highlights: ['NIST PQC', 'liboqs', 'Socket.IO E2EE', 'Attack Lab'],
   },
   firewall: {
     displayName: 'PatchShield WAF Gateway',
     description:
       'AI-assisted Web Application Firewall and virtual patching gateway built with FastAPI & React, featuring a sandboxed Prove-then-Patch pipeline and hybrid Windows WFP / Linux eBPF architecture.',
-    hats: ['blue', 'red', 'grey'],
+    hats: ['blue', 'red'],
     highlights: ['Virtual Patching', 'FastAPI + React', 'WFP / eBPF', 'Sandbox Lab'],
   },
   hacknex: {
     displayName: 'HackNex 2026 Build',
     description:
       'Collaborative Python repository built during HackNex 2026, the 24-hour national hackathon at Karunya Institute of Technology and Sciences.',
-    hats: ['grey', 'white'],
+    hats: ['red', 'blue'],
     highlights: ['24h Hackathon', 'Team Project', 'Edge Prototype'],
   },
 };
@@ -92,7 +92,7 @@ export const HACKATHONS_AWARDS: HackathonAward[] = [
     eventType: 'National Level Technical Symposium',
     description:
       'Secured Second Prize in the Paavai Innovation Contest 2026 under the Cyber Security department, presenting practical security innovation before academic and industry evaluators.',
-    hats: ['red', 'blue', 'grey', 'white'],
+    hats: ['red', 'blue'],
     galleryImages: [
       {
         src: './gallery/techfinix-stage.jpg',
@@ -122,7 +122,7 @@ export const HACKATHONS_AWARDS: HackathonAward[] = [
     problemStatement: 'AI-Powered Personal Health Copilot',
     description:
       'Qualified and competed in Round 2 of the byteXL national hackathon as part of team Code-Sentinels, engineering solutions around an AI-Powered Personal Health Copilot problem statement.',
-    hats: ['grey', 'white'],
+    hats: ['blue', 'red'],
     galleryImages: [
       {
         src: './gallery/hacxlerate-2026.jpg',
@@ -140,7 +140,7 @@ export const HACKATHONS_AWARDS: HackathonAward[] = [
     eventType: '24-Hour National Hackathon',
     description:
       'Built and demonstrated a collaborative prototype during an intensive 24-hour national hackathon hosted by the Division of Computer Science and Engineering (powered by Google Cloud, Microsoft, SUSE & Cisco).',
-    hats: ['red', 'grey', 'blue'],
+    hats: ['red', 'blue'],
     galleryImages: [
       {
         src: './gallery/hacknex-2026.jpg',
@@ -158,7 +158,7 @@ export const HACKATHONS_AWARDS: HackathonAward[] = [
     eventType: '30-Hour National Hackathon',
     description:
       'Completed a 30-hour national-level hackathon sprint organized by the Department of Computer Science and Engineering, collaborating rapidly from concept to working demo.',
-    hats: ['red', 'grey'],
+    hats: ['red'],
     galleryImages: [
       {
         src: './gallery/hacknext-25.jpg',
@@ -176,7 +176,7 @@ export const HACKATHONS_AWARDS: HackathonAward[] = [
     eventType: '24-Hour National Hackathon',
     description:
       "Participated in the 24-hour national-level hackathon held on the occasion of Programmer's Day, demonstrating rapid prototyping, teamwork, and problem-solving.",
-    hats: ['blue', 'grey', 'white'],
+    hats: ['blue'],
     galleryImages: [
       {
         src: './gallery/fusionx-1.jpg',
@@ -196,7 +196,7 @@ export const HACKATHONS_AWARDS: HackathonAward[] = [
     verifyUrl: 'https://www.codegalatta.com/certificate',
     description:
       'Earned the Number Logic Champion challenge completion certificate for analytical problem solving and algorithmic reasoning.',
-    hats: ['grey', 'white'],
+    hats: ['red', 'blue'],
     galleryImages: [
       {
         src: './gallery/code-galatta.jpg',
@@ -217,7 +217,7 @@ export const CERTIFICATIONS: CertificateItem[] = [
     verifyUrl: 'https://www.guvi.in/certificate?id=81Ph2535sl4u9TL77J',
     imagePath: './certs/guvi-advanced-cyber-security.jpg',
     kind: 'certificate',
-    hats: ['red', 'blue', 'white'],
+    hats: ['red', 'blue'],
     summary: 'Comprehensive security expert training covering ethical hacking methodology, vulnerability assessment, and defense fundamentals.',
     accentTone: '#0DBA4B',
   },
@@ -228,7 +228,7 @@ export const CERTIFICATIONS: CertificateItem[] = [
     date: '27 Jan 2026',
     imagePath: './certs/cisco-ethical-hacker.jpg',
     kind: 'certificate',
-    hats: ['red', 'white'],
+    hats: ['red'],
     summary: 'Hands-on offensive security lifecycle covering scoping, reconnaissance, scanning, exploitation, reporting, and remediation.',
     accentTone: '#049FD9',
   },
@@ -240,7 +240,7 @@ export const CERTIFICATIONS: CertificateItem[] = [
     credentialId: 'Xg8Ta42p',
     imagePath: './certs/capij-api-hacking.jpg',
     kind: 'certificate',
-    hats: ['red', 'grey'],
+    hats: ['red'],
     summary: 'Practical API security testing focused on discovering, analyzing, and responsibly reporting modern REST API vulnerabilities.',
     accentTone: '#E50914',
   },
@@ -254,7 +254,7 @@ export const CERTIFICATIONS: CertificateItem[] = [
     verifyUrl: 'https://learn.opswatacademy.com/certificate/Rrol7wlM3Q',
     imagePath: './certs/opswat-icip.jpg',
     kind: 'certificate',
-    hats: ['blue', 'white'],
+    hats: ['blue'],
     summary: 'Foundations of OT/IT critical infrastructure protection, cyber resilience, and operational security (0.50 CPE credits).',
     accentTone: '#4C1D95',
   },
@@ -265,7 +265,7 @@ export const CERTIFICATIONS: CertificateItem[] = [
     date: 'Verified Badge',
     imagePath: './certs/google-cloud-cybersecurity.jpg',
     kind: 'badge',
-    hats: ['blue', 'white'],
+    hats: ['blue'],
     summary: 'Cloud security principles, IAM governance, threat detection, and defensive engineering patterns on Google Cloud.',
     accentTone: '#4285F4',
   },
@@ -276,7 +276,7 @@ export const CERTIFICATIONS: CertificateItem[] = [
     date: 'LFS184',
     imagePath: './certs/linux-foundation-lfs184.jpg',
     kind: 'badge',
-    hats: ['grey', 'red', 'white'],
+    hats: ['red', 'blue'],
     summary: 'Secure coding practices for JavaScript web applications, mitigating XSS, injection, dependency risks, and client-side flaws.',
     accentTone: '#0071BC',
   },
@@ -289,7 +289,7 @@ export const CERTIFICATIONS: CertificateItem[] = [
     verifyUrl: 'https://www.guvi.in/certificate?id=2d2s68lh761677J2Zo',
     imagePath: './certs/guvi-databases-python.jpg',
     kind: 'certificate',
-    hats: ['grey', 'blue'],
+    hats: ['blue'],
     summary: 'Connecting, querying, structuring, and managing relational and application databases securely with Python.',
     accentTone: '#0DBA4B',
   },
@@ -302,7 +302,7 @@ export const CERTIFICATIONS: CertificateItem[] = [
     verifyUrl: 'https://www.guvi.in/certificate?id=N86q67r721Uv877193',
     imagePath: './certs/guvi-python-zero-to-hero.jpg',
     kind: 'certificate',
-    hats: ['grey', 'white'],
+    hats: ['red', 'blue'],
     summary: 'Complete Python bootcamp spanning core syntax, data structures, automation scripting, and modular application design.',
     accentTone: '#3776AB',
   },
@@ -313,7 +313,7 @@ export const CERTIFICATIONS: CertificateItem[] = [
     date: 'Verified Badge',
     imagePath: './certs/cisco-intro-cybersecurity.jpg',
     kind: 'badge',
-    hats: ['white', 'blue'],
+    hats: ['blue'],
     summary: 'Core cybersecurity concepts, threat landscapes, network protection basics, and personal digital safety.',
     accentTone: '#53B74B',
   },
@@ -324,7 +324,7 @@ export const CERTIFICATIONS: CertificateItem[] = [
     date: 'Skill Badge',
     imagePath: './certs/google-cloud-ml-apis.jpg',
     kind: 'badge',
-    hats: ['grey', 'blue'],
+    hats: ['blue'],
     summary: 'Introductory Google Cloud skill badge focused on preparing clean datasets and integrating cloud ML APIs.',
     accentTone: '#FBBC04',
   },
@@ -336,7 +336,7 @@ export const CERTIFICATIONS: CertificateItem[] = [
     credentialId: '10397506',
     imagePath: './certs/simplilearn-intro-cyber.jpg',
     kind: 'certificate',
-    hats: ['white', 'blue'],
+    hats: ['blue'],
     summary: 'Essential defensive concepts covering CIA triad, common cyber threats, security governance, and risk mitigation.',
     accentTone: '#0073B1',
   },
@@ -349,7 +349,7 @@ export const CERTIFICATIONS: CertificateItem[] = [
     credentialId: 'xnr1tq9cuI',
     imagePath: './certs/101-blockchains-fundamentals.jpg',
     kind: 'certificate',
-    hats: ['grey', 'white'],
+    hats: ['blue', 'red'],
     summary: 'Foundations of distributed ledgers, consensus mechanisms, cryptographic hashing, and blockchain security concepts.',
     accentTone: '#7FA62B',
   },
@@ -362,7 +362,7 @@ export const CERTIFICATIONS: CertificateItem[] = [
     verifyUrl: 'https://www.skillcourse.in',
     imagePath: './certs/skillcourse-power-bi.jpg',
     kind: 'certificate',
-    hats: ['blue', 'grey'],
+    hats: ['blue'],
     summary: 'Interactive data modeling, KPI dashboards, and analytics reporting for turning security and business telemetry into insights.',
     accentTone: '#F2C811',
   },
@@ -380,19 +380,19 @@ export const EXPERIENCE: ExperienceItem[] = [
     certificateImage: './gallery/blackcoffer-ambassador.jpg',
     description:
       'Selected through Internshala as Campus Ambassador representing Blackcoffer at Paavai Engineering College Autonomous — driving student outreach, community engagement, and peer communication for analytics and technology programs.',
-    hats: ['white', 'grey'],
+    hats: ['blue', 'red'],
   },
 ];
 
 export const SKILLS: SkillItem[] = [
   { name: 'Ethical Hacking', category: 'Offensive', level: 82, hat: 'red', note: 'Scoping, recon, vulnerability labs & reporting' },
   { name: 'API Security', category: 'Offensive / AppSec', level: 78, hat: 'red', note: 'CAPIJ certified REST API testing fundamentals' },
+  { name: 'Web (JavaScript)', category: 'AppSec', level: 74, hat: 'red', note: 'LFS184 JS security, React UI & client-side hygiene' },
+  { name: 'Python', category: 'Engineering', level: 86, hat: 'red', note: 'Security tooling, FastAPI backends & automation' },
   { name: 'Cyber Security', category: 'Defense', level: 85, hat: 'blue', note: 'CIA triad, hardening, risk & critical infrastructure' },
   { name: 'Google Cloud Security', category: 'Cloud Defense', level: 72, hat: 'blue', note: 'Google Cloud Cybersecurity & ML API skill badges' },
-  { name: 'Python', category: 'Engineering', level: 86, hat: 'grey', note: 'Security tooling, FastAPI backends & automation' },
-  { name: 'Databases', category: 'Data & Backend', level: 76, hat: 'grey', note: 'SQLite, relational design & Python DB integration' },
-  { name: 'Web (JavaScript)', category: 'AppSec', level: 74, hat: 'grey', note: 'LFS184 JS security, React UI & client-side hygiene' },
+  { name: 'Databases', category: 'Data & Backend', level: 76, hat: 'blue', note: 'SQLite, relational design & Python DB integration' },
   { name: 'Power BI', category: 'Analytics', level: 70, hat: 'blue', note: 'Dashboards, telemetry visuals & KPI reporting' },
-  { name: 'Blockchain Basics', category: 'Research', level: 68, hat: 'white', note: 'Distributed ledgers, hashing & consensus basics' },
-  { name: 'Security Awareness', category: 'Ethics', level: 88, hat: 'white', note: 'Responsible disclosure & privacy-first principles' },
+  { name: 'Blockchain Basics', category: 'Research', level: 68, hat: 'blue', note: 'Distributed ledgers, hashing & consensus basics' },
+  { name: 'Security Awareness', category: 'Ethics', level: 88, hat: 'blue', note: 'Responsible disclosure & privacy-first principles' },
 ];

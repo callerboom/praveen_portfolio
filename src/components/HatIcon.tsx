@@ -12,18 +12,10 @@ interface HatIconProps {
  */
 export function HatIcon({ hat, className = '', size = 84 }: HatIconProps) {
   const accent = HAT_PROFILES[hat].accent;
-  const isLight = hat === 'white';
-  const crownTop = isLight ? '#FFFFFF' : accent;
-  const crownShadow =
-    hat === 'red'
-      ? '#7F040A'
-      : hat === 'blue'
-        ? '#143C75'
-        : hat === 'grey'
-          ? '#4A4F55'
-          : '#B8BDC2';
-  const bandColor = isLight ? '#1F2937' : '#0B0B0B';
-  const rimHighlight = isLight ? '#E5E7EB' : 'rgba(255,255,255,0.32)';
+  const crownTop = accent;
+  const crownShadow = hat === 'red' ? '#7F040A' : '#143C75';
+  const bandColor = '#0B0B0B';
+  const rimHighlight = 'rgba(255,255,255,0.32)';
   const gradId = `hat-crown-${hat}`;
   const brimId = `hat-brim-${hat}`;
 
@@ -81,7 +73,7 @@ export function HatIcon({ hat, className = '', size = 84 }: HatIconProps) {
       />
 
       {/* Small metallic node accent on band */}
-      <rect x="54" y="51.2" width="12" height="3.2" rx="1.6" fill={crownTop} opacity={isLight ? 0.9 : 0.75} />
+      <rect x="54" y="51.2" width="12" height="3.2" rx="1.6" fill={crownTop} opacity={0.75} />
 
       {/* Front brim wave */}
       <path

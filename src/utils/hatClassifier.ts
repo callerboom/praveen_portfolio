@@ -59,11 +59,11 @@ export function classifyRepoHats(
   if (matches.length === 0) {
     const lang = (repo.language ?? '').toLowerCase();
     if (lang === 'python' || lang === 'go' || lang === 'rust' || lang === 'c') {
-      matches.push('grey', 'red');
+      matches.push('red', 'blue');
     } else if (lang === 'javascript' || lang === 'typescript' || lang === 'html' || lang === 'css') {
-      matches.push('grey', 'white');
+      matches.push('red');
     } else {
-      matches.push('white');
+      matches.push('blue');
     }
   }
 

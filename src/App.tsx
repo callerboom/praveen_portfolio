@@ -25,7 +25,7 @@ import type { HatId } from './types/portfolio';
 gsap.registerPlugin(ScrollTrigger);
 
 const STORAGE_HAT_KEY = 'praveen_portfolio_hat_v1';
-const VALID_HATS: HatId[] = ['red', 'blue', 'grey', 'white'];
+const VALID_HATS: HatId[] = ['red', 'blue'];
 
 function readStoredHat(): HatId | null {
   try {

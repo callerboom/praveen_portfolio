@@ -4,7 +4,6 @@ import { ArrowRight, ShieldCheck } from 'lucide-react';
 import { getHatList } from '../data/hats';
 import { PROFILE_INFO } from '../data/portfolio';
 import type { HatId } from '../types/portfolio';
-import { HatIcon } from './HatIcon';
 
 interface ProfileSelectorProps {
   activeHat: HatId;
@@ -27,7 +26,7 @@ export function ProfileSelector({ activeHat, onSelect, onSkip }: ProfileSelector
       aria-labelledby="whos-watching-title"
     >
       {/* Top branding strip */}
-      <div className="mb-10 flex w-full max-w-5xl items-center justify-between">
+      <div className="mb-10 flex w-full max-w-4xl items-center justify-between">
         <div className="flex items-center gap-2.5">
           <span className="font-display text-2xl tracking-wider text-[#E50914] sm:text-3xl">
             PRAVEEN<span className="text-off-white">.SEC</span>
@@ -50,7 +49,7 @@ export function ProfileSelector({ activeHat, onSelect, onSkip }: ProfileSelector
         initial={{ y: 18, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.45, ease: 'easeOut' }}
-        className="w-full max-w-5xl text-center"
+        className="w-full max-w-3xl text-center"
       >
         <div className="mb-4 flex items-center justify-center">
           <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-[#141414] py-1 pl-1.5 pr-4">
@@ -74,22 +73,25 @@ export function ProfileSelector({ activeHat, onSelect, onSkip }: ProfileSelector
           Who&apos;s watching?
         </h1>
         <p className="mx-auto mt-3 max-w-xl text-sm text-muted sm:text-base">
-          Pick a Hat profile to re-theme the interface and prioritize the projects, hackathons, and
-          certifications relevant to your lens.
+          Choose between Red Hat (Ethical Hacker) and Blue Hat (SOC Analyst) to re-theme the
+          interface and prioritize matching projects, awards, and certifications.
         </p>
 
-        {/* Four Hat profile cards */}
-        <div className="mt-10 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+        {/* Two Hat profile cards (Red Hat & Blue Hat) */}
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
           {hats.map((profile, idx) => {
             const isSelected = activeHat === profile.id;
             const isHovered = hoveredHat === profile.id;
+            const emblem =
+              profile.id === 'red' ? PROFILE_INFO.heroEmblems.red : PROFILE_INFO.heroEmblems.blue;
+
             return (
               <motion.button
                 key={profile.id}
                 type="button"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35, delay: idx * 0.06 }}
+                transition={{ duration: 0.35, delay: idx * 0.08 }}
                 whileHover={{ y: -8, scale: 1.03 }}
                 whileTap={{ scale: 0.98 }}
                 onMouseEnter={() => setHoveredHat(profile.id)}
@@ -97,7 +99,7 @@ export function ProfileSelector({ activeHat, onSelect, onSkip }: ProfileSelector
                 onFocus={() => setHoveredHat(profile.id)}
                 onBlur={() => setHoveredHat(null)}
                 onClick={() => onSelect(profile.id)}
-                className="group perspective-1000 relative flex flex-col items-center rounded-card border bg-[#141414] p-5 text-center transition-all duration-300 sm:p-6"
+                className="group perspective-1000 relative flex flex-col items-center rounded-card border bg-[#141414] p-6 text-center transition-all duration-300 sm:p-8"
                 style={{
                   borderColor:
                     isHovered || isSelected ? profile.accent : 'rgba(255,255,255,0.1)',
@@ -106,49 +108,45 @@ export function ProfileSelector({ activeHat, onSelect, onSkip }: ProfileSelector
                     : '0 10px 26px -14px rgba(0,0,0,0.85)',
                 }}
               >
-                {/* Avatar square */}
+                {/* Avatar emblem */}
                 <div
-                  className="preserve-3d relative mb-4 flex h-28 w-28 items-center justify-center rounded-card transition-transform duration-300 group-hover:[transform:rotateX(8deg)_rotateY(-8deg)] sm:h-32 sm:w-32"
+                  className="preserve-3d relative mb-5 flex h-36 w-full items-center justify-center rounded-card p-3 transition-transform duration-300 group-hover:[transform:rotateX(6deg)_rotateY(-6deg)]"
                   style={{
-                    background: `radial-gradient(circle at 50% 38%, ${profile.accentSoft}, rgba(11,11,11,0.92) 76%)`,
+                    background: `radial-gradient(circle at 50% 42%, ${profile.accentSoft}, rgba(11,11,11,0.92) 78%)`,
                     border: `1px solid ${isHovered || isSelected ? profile.accent : 'rgba(255,255,255,0.08)'}`,
                   }}
                 >
-                  <motion.div
-                    animate={
-                      isHovered
-                        ? { rotateY: [0, 14, -14, 0], y: -4 }
-                        : { rotateY: 0, y: 0 }
-                    }
-                    transition={{ duration: 0.8, ease: 'easeInOut' }}
-                  >
-                    <HatIcon hat={profile.id} size={90} />
-                  </motion.div>
+                  <img
+                    src={emblem}
+                    alt={`${profile.name} — ${profile.badgeText}`}
+                    className="h-full max-h-28 w-auto object-contain transition duration-300 group-hover:scale-105"
+                    style={{ filter: `drop-shadow(0 8px 18px ${profile.accentGlow})` }}
+                  />
                 </div>
 
                 <span
-                  className="mb-1.5 rounded px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest"
+                  className="mb-1.5 rounded px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest"
                   style={{
                     backgroundColor: profile.accentSoft,
-                    color: profile.id === 'white' ? '#F5F5F5' : profile.accent,
+                    color: profile.accent,
                   }}
                 >
                   {profile.badgeText}
                 </span>
 
-                <h2 className="font-display text-2xl tracking-wide text-off-white sm:text-3xl">
+                <h2 className="font-display text-3xl tracking-wide text-off-white sm:text-4xl">
                   {profile.name}
                 </h2>
                 <p className="mt-1 font-mono text-[11px] leading-snug text-muted">
                   {profile.tagline}
                 </p>
-                <p className="mt-2.5 hidden text-xs leading-relaxed text-off-white/75 sm:block">
+                <p className="mt-3 text-xs leading-relaxed text-off-white/75 sm:text-sm">
                   {profile.description}
                 </p>
 
                 {isSelected && (
                   <span
-                    className="mt-3 inline-block font-mono text-[10px] uppercase tracking-widest"
+                    className="mt-4 inline-block font-mono text-[10px] uppercase tracking-widest"
                     style={{ color: profile.accent }}
                   >
                     ● Active Lens

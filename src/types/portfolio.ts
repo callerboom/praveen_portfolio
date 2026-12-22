@@ -1,4 +1,4 @@
-export type HatId = 'red' | 'blue' | 'grey' | 'white';
+export type HatId = 'red' | 'blue';
 
 export interface HatProfile {
   id: HatId;

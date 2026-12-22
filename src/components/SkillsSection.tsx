@@ -42,7 +42,7 @@ function RadialSkill({ skill }: { skill: SkillItem }) {
       <div className="min-w-0">
         <span
           className="font-mono text-[10px] uppercase tracking-wider"
-          style={{ color: hat.id === 'white' ? '#E5E5E5' : hat.accent }}
+          style={{ color: hat.accent }}
         >
           {skill.category}
         </span>

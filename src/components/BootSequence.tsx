@@ -9,7 +9,7 @@ const BOOT_LINES = [
   { prefix: '[ OK ]', text: 'Initializing portfolio runtime · node/vite static bundle', delay: 80 },
   { prefix: '[ OK ]', text: 'Verifying ethical scope :: WHITE-HAT MODE ENABLED', delay: 420 },
   { prefix: '[SYNC]', text: 'Mounting callerboom GitHub stream & credential vault', delay: 820 },
-  { prefix: '[ OK ]', text: 'Loading 4 Hat profiles (Red · Blue · Grey · White)', delay: 1220 },
+  { prefix: '[ OK ]', text: 'Loading 2 Hat profiles (Red · Blue)', delay: 1220 },
   { prefix: '[LIVE]', text: 'Stream ready — welcome to PRAVEEN S', delay: 1620 },
 ];
 

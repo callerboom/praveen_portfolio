@@ -74,7 +74,7 @@ export function MatrixRain({ hat }: MatrixRainProps) {
         ctx.fillText(trailBit, x, y - fontSize);
 
         // Bright crisp leading digit (white-tinted)
-        ctx.fillStyle = hat === 'white' ? '#FFFFFF' : '#F2F6FF';
+        ctx.fillStyle = '#F2F6FF';
         ctx.globalAlpha = 0.9;
         ctx.fillText(bit, x, y);
 

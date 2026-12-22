@@ -13,7 +13,6 @@ import { PROFILE_INFO } from '../data/portfolio';
 import { useInView } from '../hooks/useInView';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import type { HatId } from '../types/portfolio';
-import { HatIcon } from './HatIcon';
 
 const HeroScene = lazy(() => import('./HeroScene'));
 
@@ -115,18 +114,12 @@ export function Hero({ activeHat, repoCount, certCount, awardCount }: HeroProps)
   }, [typedText, isDeleting, taglineIndex, reducedMotion]);
 
   const emblemSrc =
-    activeHat === 'red'
-      ? PROFILE_INFO.heroEmblems.red
-      : activeHat === 'blue'
-        ? PROFILE_INFO.heroEmblems.blue
-        : null;
+    activeHat === 'red' ? PROFILE_INFO.heroEmblems.red : PROFILE_INFO.heroEmblems.blue;
 
   const emblemAlt =
     activeHat === 'red'
       ? 'Ethical Hacker emblem for Red Hat mode'
-      : activeHat === 'blue'
-        ? 'SOC Analyst — Monitor, Detect, Respond emblem for Blue Hat mode'
-        : `${hat.name} emblem`;
+      : 'SOC Analyst — Monitor, Detect, Respond emblem for Blue Hat mode';
 
   return (
     <section
@@ -314,49 +307,20 @@ export function Hero({ activeHat, repoCount, certCount, awardCount }: HeroProps)
             }
           >
             <AnimatePresence mode="wait">
-              {emblemSrc ? (
-                <motion.img
-                  key={activeHat}
-                  src={emblemSrc}
-                  alt={emblemAlt}
-                  initial={reducedMotion ? false : { opacity: 0, scale: 0.88, y: 18 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={reducedMotion ? undefined : { opacity: 0, scale: 0.92, y: -12 }}
-                  transition={{ duration: 0.38, ease: 'easeOut' }}
-                  className="w-full select-none object-contain"
-                  style={{
-                    maxHeight: '460px',
-                    filter: `drop-shadow(0 18px 36px rgba(0,0,0,0.9)) drop-shadow(0 0 28px ${hat.accentGlow})`,
-                  }}
-                />
-              ) : (
-                <motion.div
-                  key={activeHat}
-                  initial={reducedMotion ? false : { opacity: 0, scale: 0.88, y: 18 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={reducedMotion ? undefined : { opacity: 0, scale: 0.92, y: -12 }}
-                  transition={{ duration: 0.38, ease: 'easeOut' }}
-                  className="flex flex-col items-center justify-center py-8 text-center"
-                >
-                  <HatIcon
-                    hat={activeHat}
-                    size={260}
-                    className="drop-shadow-[0_18px_40px_rgba(0,0,0,0.9)]"
-                  />
-                  <span
-                    className="mt-2 font-display text-4xl tracking-widest sm:text-5xl"
-                    style={{
-                      color: hat.accent,
-                      textShadow: `0 0 26px ${hat.accentGlow}`,
-                    }}
-                  >
-                    {hat.name.toUpperCase()}
-                  </span>
-                  <span className="mt-1 font-mono text-xs uppercase tracking-[0.22em] text-off-white/75">
-                    {hat.badgeText}
-                  </span>
-                </motion.div>
-              )}
+              <motion.img
+                key={activeHat}
+                src={emblemSrc}
+                alt={emblemAlt}
+                initial={reducedMotion ? false : { opacity: 0, scale: 0.88, y: 18 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={reducedMotion ? undefined : { opacity: 0, scale: 0.92, y: -12 }}
+                transition={{ duration: 0.38, ease: 'easeOut' }}
+                className="w-full select-none object-contain"
+                style={{
+                  maxHeight: '460px',
+                  filter: `drop-shadow(0 18px 36px rgba(0,0,0,0.9)) drop-shadow(0 0 28px ${hat.accentGlow})`,
+                }}
+              />
             </AnimatePresence>
           </motion.div>
         </div>

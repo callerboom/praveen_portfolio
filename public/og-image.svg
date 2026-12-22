@@ -34,12 +34,8 @@
   <text x="88" y="302" fill="#F2F2F2" font-family="Arial Black, sans-serif" font-size="96" letter-spacing="2">PRAVEEN S</text>
   <text x="88" y="362" fill="#D4D4D4" font-family="Arial, sans-serif" font-size="30" font-weight="600">Cyber Security Student · Ethical Hacker · Python Developer</text>
   <text x="88" y="416" fill="#9AA0A6" font-family="monospace" font-size="20">Paavai Engineering College, Namakkal · github.com/callerboom</text>
-  <rect x="88" y="468" width="120" height="34" rx="4" fill="#E50914"/>
-  <text x="148" y="491" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="14" font-weight="700">RED HAT</text>
-  <rect x="220" y="468" width="120" height="34" rx="4" fill="#2F80ED"/>
-  <text x="280" y="491" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="14" font-weight="700">BLUE HAT</text>
-  <rect x="352" y="468" width="120" height="34" rx="4" fill="#3A3D40" stroke="#9AA0A6"/>
-  <text x="412" y="491" text-anchor="middle" fill="#E5E5E5" font-family="monospace" font-size="14" font-weight="700">GREY HAT</text>
-  <rect x="484" y="468" width="126" height="34" rx="4" fill="#F5F5F5"/>
-  <text x="547" y="491" text-anchor="middle" fill="#0B0B0B" font-family="monospace" font-size="14" font-weight="700">WHITE HAT</text>
+  <rect x="88" y="468" width="168" height="34" rx="4" fill="#E50914"/>
+  <text x="172" y="491" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="14" font-weight="700">RED · ETHICAL HACKER</text>
+  <rect x="270" y="468" width="168" height="34" rx="4" fill="#2F80ED"/>
+  <text x="354" y="491" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="14" font-weight="700">BLUE · SOC ANALYST</text>
 </svg>

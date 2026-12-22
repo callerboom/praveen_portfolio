@@ -76,7 +76,7 @@ export function AboutSection({ activeHat }: AboutSectionProps) {
                     style={{
                       borderColor: hat.accentSoft,
                       backgroundColor: 'rgba(11,11,11,0.65)',
-                      color: hat.id === 'white' ? '#F5F5F5' : hat.accent,
+                      color: hat.accent,
                     }}
                   >
                     {area}

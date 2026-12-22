@@ -184,7 +184,7 @@ export function AwardsSection({ activeHat }: AwardsSectionProps) {
                         target="_blank"
                         rel="noreferrer"
                         className="inline-flex items-center gap-1 font-mono text-[11px] underline decoration-white/30 underline-offset-4 hover:text-white"
-                        style={{ color: hat.accent === '#F5F5F5' ? '#F5F5F5' : hat.accent }}
+                        style={{ color: hat.accent }}
                       >
                         Verify
                         <ExternalLink className="h-3 w-3" aria-hidden="true" />

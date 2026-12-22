@@ -126,7 +126,7 @@ function RepoCard({ repo, activeHat, highlight = false }: RepoCardProps) {
                   className="rounded px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider"
                   style={{
                     backgroundColor: p.accentSoft,
-                    color: hId === 'white' ? '#F5F5F5' : p.accent,
+                    color: p.accent,
                   }}
                 >
                   {p.shortName}

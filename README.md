@@ -7,7 +7,7 @@ A cinematic, Netflix-style streaming portfolio secretly engineered as an ethical
 
 ## Highlights
 
-- **"Who's watching?" Hat Profiles** — Choose between **Red Hat** (`#E50914`), **Blue Hat** (`#2F80ED`), **Grey Hat** (`#9AA0A6`), and **White Hat** (`#F5F5F5`) to re-theme the entire interface and dynamically reorder projects, hackathons, awards, and certifications. Stored in `localStorage` with a **Skip** option for recruiters and a **Switch Profile** button in the navbar.
+- **"Who's watching?" Hat Profiles** — Choose between **Red Hat** (`#E50914`, Ethical Hacker) and **Blue Hat** (`#2F80ED`, SOC Analyst) to re-theme the entire interface, swap the hero emblem, and dynamically reorder projects, hackathons, awards, and certifications. Stored in `localStorage` with a **Skip** option for recruiters and a **Switch Profile** button in the navbar.
 - **3D Interactive Hero** — React Three Fiber wireframe cyber-globe, network nodes, orbiting security rings, and faceted shield core that responds to mouse movement and scroll parallax (lazy-loaded, capped DPR, paused when off-screen, respects `prefers-reduced-motion`).
 - **Live GitHub Sync** — Fetches public repositories directly from `https://api.github.com/users/callerboom/repos?per_page=100&sort=updated` with pagination, `sessionStorage` caching, rate-limit handling, and a bundled fallback snapshot (`src/data/repos.json`). Automatically excludes `praveen_git`.
 - **Tasteful Hacker Layer** — Skippable terminal boot sequence (< 2.5s), low-opacity background code rain, hover glitch on display headings, 3D tilt cards, and a terminal-style contact form.
